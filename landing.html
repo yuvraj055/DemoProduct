@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Landing Page</title>
+    <link rel="stylesheet" href="landing_style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">CyberGuard</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="hero-content">
+                <h1>Advanced Cybersecurity Solutions</h1>
+                <p>Protecting your digital assets with cutting-edge technology.</p>
+                <a href="#features" class="cta-button">Learn More</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>Our Features</h2>
+            <div class="feature-cards">
+                <div class="card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Threat Detection</h3>
+                    <p>Proactive monitoring and detection of cyber threats.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Data Encryption</h3>
+                    <p>Securing your sensitive data with robust encryption.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Network Security</h3>
+                    <p>Comprehensive protection for your network infrastructure.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We are a team of cybersecurity experts dedicated to providing top-notch security solutions. Our mission is to safeguard your business from the ever-evolving landscape of digital threats.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CyberGuard Inc. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 3D Cube Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, 400 / 400, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+
+        renderer.setSize(400, 400);
+        const homeSection = document.getElementById('home');
+        homeSection.insertBefore(renderer.domElement, homeSection.firstChild);
+
+        const geometry = new THREE.BoxGeometry(2.5, 2.5, 2.5);
+        const material = new THREE.MeshStandardMaterial({ color: 0xab47bc, wireframe: true });
+        const cube = new THREE.Mesh(geometry, material);
+        scene.add(cube);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            cube.rotation.x += 0.005;
+            cube.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
